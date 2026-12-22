@@ -1,0 +1,36 @@
+/* Papaya Coast Kart GP page shell: the canvas is the whole game. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #17324f; }
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(255, 183, 94, .55), transparent 34rem),
+    linear-gradient(180deg, #274b73 0%, #17324f 58%, #0e2238 100%);
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  touch-action: none;
+  cursor: pointer;
+  background: #79c7d8;
+}
+#fallback {
+  position: absolute;
+  inset: auto 24px 18px 24px;
+  margin: 0;
+  color: #fff7e6;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+  pointer-events: none;
+}
+body.ready #fallback { display: none; }
+@media (max-aspect-ratio: 16/9) { #game-canvas { border-radius: 0; } }
